@@ -12,7 +12,7 @@ try {
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
       PDO::ATTR_EMULATE_PREPARES => false]);
-} catch (PDOException $ex) { http_response_code(500); exit('Database connection failed. Check config/config.php'); }
+} catch (PDOException $ex) { http_response_code(500); error_log('DB connect: '.$ex->getMessage()); exit('Database connection failed: '.e($ex->getMessage())); }
 
 // First run on an empty database: create the tables from schema.sql automatically.
 try {
