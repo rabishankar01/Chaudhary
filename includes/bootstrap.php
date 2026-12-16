@@ -7,7 +7,7 @@ session_set_cookie_params(['lifetime' => 60*60*24*14, 'path' => '/', 'httponly' 
 session_start();
 
 try {
-  $pdo = new PDO("mysql:host={$CONFIG['db_host']};dbname={$CONFIG['db_name']};charset=utf8mb4",
+  $pdo = new PDO("mysql:host={$CONFIG['db_host']};port={$CONFIG['db_port']};dbname={$CONFIG['db_name']};charset=utf8mb4",
     $CONFIG['db_user'], $CONFIG['db_pass'], [
       PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
       PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
