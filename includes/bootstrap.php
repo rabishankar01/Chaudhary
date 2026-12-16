@@ -14,6 +14,17 @@ try {
       PDO::ATTR_EMULATE_PREPARES => false]);
 } catch (PDOException $ex) { http_response_code(500); exit('Database connection failed. Check config/config.php'); }
 
+// First run on an empty database: create the tables from schema.sql automatically.
+try {
+  if (!$pdo->query("SHOW TABLES LIKE 'users'")->fetchColumn()) {
+    $sql = preg_replace('/^\s*--.*$/m', '', file_get_contents(ROOT . '/schema.sql'));
+    foreach (array_filter(array_map('trim', explode(';', $sql))) as $stmt) {
+      if (preg_match('/^(CREATE DATABASE|USE)\b/i', $stmt)) continue;
+      $pdo->exec($stmt);
+    }
+  }
+} catch (PDOException $ex) { http_response_code(500); exit('Database setup failed: ' . e($ex->getMessage())); }
+
 function e($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function url($p = '') { global $CONFIG; return $CONFIG['base_url'] . '/' . ltrim($p, '/'); }
 function redirect($p) { header('Location: ' . (str_starts_with($p, '/') ? $p : url($p))); exit; }
